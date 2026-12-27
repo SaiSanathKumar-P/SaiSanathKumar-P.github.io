@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-both">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sai Sanath Kumar | AI &amp; Software Engineer Portfolio</title>
+  <meta name="description" content="Official portfolio of Sai Sanath Kumar — AI Systems Builder, Software Developer, Full-Stack Engineer, and Game Development Enthusiast.">
+  <meta name="author" content="Sai Sanath Kumar">
+  <meta name="theme-color" content="#020617">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="shortcut icon" href="assets/icons/favicon.svg">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Master Stylesheet (Cache-Busted) -->
+  <link rel="stylesheet" href="css/style.css?v=3.6">
+
+  <!-- Instant Pre-render Theme Application (Zero FOUC & Deterministic State) -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('portfolio-theme') || localStorage.getItem('theme') || 'both';
+        if (saved === 'auto' || saved === 'auto-mode' || saved === 'both-mode' || saved === 'theme-both') saved = 'both';
+        if (saved === 'light-mode' || saved === 'theme-light') saved = 'light';
+        if (saved === 'dark-mode' || saved === 'theme-dark') saved = 'dark';
+
+        var themeClass = (saved === 'light') ? 'theme-light' : (saved === 'dark') ? 'theme-dark' : 'theme-both';
+        document.documentElement.className = themeClass;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="theme-both">
+  <script>
+    (function() {
+      try {
+        document.body.className = document.documentElement.className || 'theme-both';
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Desktop Cursor System & Subtle Ambient Spotlight -->
+  <div class="cursor-ambient-glow" id="cursorAmbientGlow" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Branded SSK Intro Curtain (Quick, Non-Blocking) -->
+  <div id="appLoader" class="app-loader" aria-hidden="true">
+    <div class="loader-backdrop"></div>
+    <div class="loader-container">
+      <div class="loader-monogram">SSK</div>
+      <div class="loader-title">SAI SANATH KUMAR</div>
+      <div class="loader-tagline">AI SYSTEMS • SOFTWARE ENGINEERING</div>
+      <div class="loader-track">
+        <div class="loader-fill" id="loaderFill"></div>
+      </div>
+      <div class="loader-meta">
+        <span class="loader-subtitle" id="loaderSubText">INITIALIZING INTERFACE</span>
+        <span class="loader-percentage" id="loaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Continuous Atmospheric Ocean Current Background (Both Mode) -->
+  <div id="oceanBackground" class="ocean-background" aria-hidden="true">
+    <div class="ocean-color-base" id="oceanBase"></div>
+    <div class="ocean-stream-flow" id="oceanStreamFlow"></div>
+    <div class="ocean-grid-overlay"></div>
+  </div>
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header & Floating Navigation -->
+  <header class="header-wrapper" role="banner">
+    <nav class="glass-nav" id="navbar" aria-label="Main Navigation">
+      <div class="nav-container">
+        <!-- SSK Brand Monogram & Name -->
+        <a href="#home" class="brand-logo" aria-label="Sai Sanath Kumar Portfolio Home">
+          <span class="brand-monogram" id="brandMonogram">SSK</span>
+          <div class="brand-text-block">
+            <span class="brand-name" id="brandName">SAI SANATH KUMAR</span>
+            <span class="brand-sub" id="brandSub">AI • SOFTWARE • SYSTEMS</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="nav-links" role="menubar">
+          <a href="#home" class="nav-link active" role="menuitem">Home</a>
+          <a href="#about" class="nav-link" role="menuitem">About</a>
+          <a href="#skills" class="nav-link" role="menuitem">Skills</a>
+          <a href="#projects" class="nav-link" role="menuitem">Projects</a>
+          <a href="#certifications" class="nav-link" role="menuitem">Certifications</a>
+          <a href="#blog" class="nav-link" role="menuitem">Insights</a>
+          <a href="#contact" class="nav-link" role="menuitem">Contact</a>
+        </div>
+
+        <!-- Navigation Actions: Theme Selector & Mobile Toggle -->
+        <div class="nav-actions">
+          <div class="theme-dropdown" id="themeDropdown">
+            <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Select Theme Mode">
+              <span class="theme-icon" aria-hidden="true">◐</span>
+              <span id="themeLabel">Both</span>
+              <i class="fas fa-chevron-down theme-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="theme-menu" id="themeMenu" role="menu" aria-label="Theme Options">
+              <button type="button" class="theme-option" data-theme="light" role="menuitem">
+                <span>☀ Light</span>
+              </button>
+              <button type="button" class="theme-option active" data-theme="both" role="menuitem">
+                <span>◐ Both</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="dark" role="menuitem">
+                <span>☾ Dark</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open Navigation Menu" aria-controls="mobileDrawer" aria-expanded="false">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Native Accessible Mobile Navigation Drawer -->
+  <dialog class="mobile-drawer-dialog" id="mobileDrawer" closedby="any" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-header">
+        <div class="brand-logo">
+          <span class="brand-monogram">SSK</span>
+          <div class="brand-text-block">
+            <span class="brand-name">SAI SANATH</span>
+            <span class="brand-sub">PORTFOLIO</span>
+          </div>
+        </div>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close Navigation Menu" autofocus>
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Mobile Sections">
+        <a href="#home" class="mobile-nav-link"><i class="fas fa-home" aria-hidden="true"></i> Home</a>
+        <a href="#about" class="mobile-nav-link"><i class="fas fa-user-astronaut" aria-hidden="true"></i> About</a>
+        <a href="#skills" class="mobile-nav-link"><i class="fas fa-code-branch" aria-hidden="true"></i> Skills</a>
+        <a href="#projects" class="mobile-nav-link"><i class="fas fa-layer-group" aria-hidden="true"></i> Projects</a>
+        <a href="#certifications" class="mobile-nav-link"><i class="fas fa-award" aria-hidden="true"></i> Certifications</a>
+        <a href="#experience" class="mobile-nav-link"><i class="fas fa-route" aria-hidden="true"></i> Track Record</a>
+        <a href="#blog" class="mobile-nav-link"><i class="fas fa-newspaper" aria-hidden="true"></i> Insights</a>
+        <a href="#contact" class="mobile-nav-link"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="assets/documents/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-magnetic primary small" style="width: 100%;">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>
+          <span>Download Resume</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Main Content Container -->
+  <main id="main-content">
+
+    <!-- 1. SIGNATURE CINEMATIC HERO SECTION -->
+    <section id="home" class="hero" aria-label="Introduction">
+      <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="glow-badge hero-entrance" style="--entrance-delay: 0.05s">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span id="heroStatusText">AMRITA CSE • AI &amp; SYSTEMS ENGINEERING</span>
+          </div>
+
+          <div class="hero-prefix hero-entrance" id="heroPrefix" style="--entrance-delay: 0.12s">HI, I'M</div>
+
+          <!-- Signature Video-Masked Name Component -->
+          <div class="hero-name-cinema hero-entrance" id="heroNameCinema" style="--entrance-delay: 0.18s">
+            <!-- Local video slot: set heroVideoUrl in js/data.js when assets/videos/hero-name.mp4 is provided; procedural cinematic canvas renders seamlessly by default -->
+            <video id="heroNameVideo" class="hero-name-video" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+            <canvas id="heroNameCanvas" class="hero-name-canvas" aria-hidden="true"></canvas>
+            <h1 class="hero-name-text" id="heroName" data-text="SAI SANATH KUMAR">SAI SANATH KUMAR</h1>
+          </div>
+
+          <div class="typing-wrapper hero-entrance" style="--entrance-delay: 0.24s" aria-label="Engineering Roles">
+            <span class="typing-prefix">&gt;_</span>
+            <span id="typedText">AI Systems Builder</span>
+            <span class="cursor-blink" aria-hidden="true">|</span>
+          </div>
+
+          <p class="tagline-large hero-entrance" id="heroTagline" style="--entrance-delay: 0.30s">
+            Building Intelligent AI Assistants, Smart Full-Stack Platforms, Futuristic Game Systems, and Next-Generation Solutions.
+          </p>
+
+          <div class="hero-buttons hero-entrance" style="--entrance-delay: 0.36s">
+            <a href="#projects" class="btn-magnetic primary" id="exploreWorkBtnHero">
+              <span>View Projects</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="assets/documents/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-magnetic secondary" id="resumeBtnHero">
+              <i class="fas fa-file-pdf" aria-hidden="true"></i>
+              <span>Download Resume</span>
+            </a>
+            <a href="#contact" class="btn-magnetic ghost" id="contactBtnHero">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              <span>Contact Me</span>
+            </a>
+            <div class="hero-social-cluster">
+              <a href="https://github.com/SaiSanathKumar-P" target="_blank" rel="noopener noreferrer" class="btn-icon" id="heroGithubLink" aria-label="GitHub Profile (opens in new tab)">
+                <i class="fab fa-github" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/punamalli-sai-sanath-kumar-72270834b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="btn-icon" id="heroLinkedinLink" aria-label="LinkedIn Profile (opens in new tab)">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Adaptive Portrait Nucleus & Atomic Tool Orbits -->
+        <div class="hero-avatar hero-entrance" style="--entrance-delay: 0.25s">
+          <div class="atom-orbit-stage" id="portraitStage">
+            <svg class="atom-orbit-svg" id="atomOrbitSvg" aria-hidden="true"></svg>
+            <div class="portrait-frame" id="portraitFrame">
+              <img src="assets/images/profile.png" alt="Sai Sanath Kumar - AI &amp; Software Engineer" id="heroAvatarImg" fetchpriority="high">
+            </div>
+            <div class="atom-electrons" id="atomElectrons" aria-hidden="true">
+              <div class="atom-electron" data-orbit="0" data-offset="0" title="AI &amp; DeepSeek Systems"><i class="fas fa-brain"></i></div>
+              <div class="atom-electron" data-orbit="0" data-offset="3.14159" title="Voice Assistants &amp; Robotics"><i class="fas fa-robot"></i></div>
+              <div class="atom-electron" data-orbit="1" data-offset="1.05" title="Full-Stack Engineering"><i class="fas fa-code"></i></div>
+              <div class="atom-electron" data-orbit="1" data-offset="4.19" title="Systems &amp; Automation"><i class="fas fa-terminal"></i></div>
+              <div class="atom-electron" data-orbit="2" data-offset="2.1" title="Unity 3D Game Architecture"><i class="fas fa-gamepad"></i></div>
+              <div class="atom-electron" data-orbit="2" data-offset="5.24" title="Architecture &amp; Innovation"><i class="fas fa-lightbulb"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <a href="#about" aria-label="Scroll to About section">
+          <span class="scroll-line"></span>
+          <span>SCROLL TO EXPLORE</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT MISSION & STATS (EDITORIAL DESIGN) -->
+    <section id="about" class="section" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="section-eyebrow">01 // IDENTITY &amp; FOCUS</div>
+        <h2 class="section-title title-glow" id="aboutTitle">About Mission</h2>
+
+        <div class="about-editorial reveal-on-scroll">
+          <div class="about-narrative glass-panel">
+            <div class="about-meta-strip">
+              <span class="meta-chip"><i class="fas fa-graduation-cap" aria-hidden="true"></i> B.Tech CSE • Amrita School of Computing</span>
+              <span class="meta-chip"><i class="fas fa-location-dot" aria-hidden="true"></i> Andhra Pradesh, India</span>
+            </div>
+
+            <p class="about-lead">
+              I'm <strong>Sai Sanath Kumar</strong>, a B.Tech Computer Science and Engineering student at <strong>Amrita School of Computing</strong> driven by <strong>Artificial Intelligence, Voice Ecosystems, Full-Stack Web Architecture, and real-world automation.</strong>
+            </p>
+            <p class="about-body">
+              My work blends <strong>DeepSeek API, wake-word assistants, battle-royale game architecture, and futuristic intelligent systems.</strong> I merge software intelligence with disciplined interface engineering to solve genuine problems.
+            </p>
+
+            <blockquote class="innovation-motto">
+              <i class="fas fa-terminal" aria-hidden="true"></i>
+              <span>"Building the bridge between sci-fi and deployable intelligent systems."</span>
+            </blockquote>
+          </div>
+
+          <!-- Dynamic Stats Grid (Genuine Values from portfolioData) -->
+          <div class="stats-grid" id="statsGrid" aria-label="Portfolio Statistics">
+            <!-- Rendered dynamically by js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE TECHNICAL ARSENAL (SKILLS) -->
+    <section id="skills" class="section section-tinted" aria-labelledby="skillsTitle">
+      <div class="container">
+        <div class="section-eyebrow">02 // TECHNICAL CAPABILITIES</div>
+        <div class="section-header-flex">
+          <div>
+            <h2 class="section-title title-glow" id="skillsTitle">Technical Arsenal</h2>
+            <p class="section-subtitle">Interactive matrix spanning languages, AI pipelines, 3D engines, developer tooling, and engineering craft.</p>
+          </div>
+          <div class="skills-search-wrap">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="search" id="skillSearchInput" class="skill-search-input" placeholder="Filter skills (e.g. Python, Unity)..." aria-label="Filter technical skills">
+          </div>
+        </div>
+
+        <!-- Skill Category Filter Tabs -->
+        <div class="skills-tabs" id="skillsTabs" role="tablist" aria-label="Skill Categories">
+          <button type="button" class="filter-btn active" data-skill-cat="all" role="tab" aria-selected="true">All Domains</button>
+          <button type="button" class="filter-btn" data-skill-cat="languages" role="tab" aria-selected="false">Languages</button>
+          <button type="button" class="filter-btn" data-skill-cat="aiCore" role="tab" aria-selected="false">AI &amp; Core Tech</button>
+          <button type="button" class="filter-btn" data-skill-cat="devTools" role="tab" aria-selected="false">Developer Tools</button>
+          <button type="button" class="filter-btn" data-skill-cat="softSkills" role="tab" aria-selected="false">Soft Skills</button>
+        </div>
+
+        <!-- Interactive Skill Context Inspector -->
+        <div class="skill-context-bar glass-panel" id="skillContextBar" aria-live="polite">
+          <div class="skill-context-label"><i class="fas fa-crosshairs" aria-hidden="true"></i> SYSTEM INSPECTOR</div>
+          <div class="skill-context-text" id="skillContextText">Hover or select any technology below to inspect its domain and project usage.</div>
+        </div>
+
+        <!-- Dynamic Skills Grid -->
+        <div class="skills-category reveal-on-scroll" id="skillsCategoryGrid">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SIGNATURE BUILDS (PROJECTS) -->
+    <section id="projects" class="section" aria-labelledby="projectsTitle">
+      <div class="container">
+        <div class="section-eyebrow">03 // ENGINEERING SHOWCASE</div>
+        <div class="section-header-flex">
+          <div>
+            <h2 class="section-title title-glow" id="projectsTitle">Signature Builds</h2>
+            <p class="section-subtitle" style="margin-bottom: 0;">Autonomous AI systems, full-stack web platforms, and real-time 3D game architectures.</p>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="project-filters" role="tablist" aria-label="Project Category Filter">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (<span id="totalProjectsCount">6</span>)</button>
+            <button type="button" class="filter-btn" data-filter="AI" role="tab" aria-selected="false">AI Systems</button>
+            <button type="button" class="filter-btn" data-filter="Games" role="tab" aria-selected="false">Unity &amp; Games</button>
+            <button type="button" class="filter-btn" data-filter="Web" role="tab" aria-selected="false">Web Platforms</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Featured Spotlight & Projects Grid -->
+        <div class="projects-showcase" id="projectsShowcase">
+          <div id="featuredProjectSpotlight"></div>
+          <div class="projects-grid" id="projectsGrid">
+            <!-- Rendered dynamically by js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CERTIFICATIONS & RECOGNITION -->
+    <section id="certifications" class="section section-tinted" aria-labelledby="certsTitle">
+      <div class="container">
+        <div class="section-eyebrow">04 // CREDENTIALS &amp; VISION</div>
+        <h2 class="section-title title-glow" id="certsTitle">Certifications &amp; Recognition</h2>
+        <p class="section-subtitle">Documented technical coursework, hackathons, and engineering summits across AI, cloud, and game development.</p>
+
+        <!-- Dynamic Certifications Grid -->
+        <div class="certs-grid reveal-on-scroll" id="certsContainer">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+
+        <!-- Innovation Vision Callout -->
+        <div class="innovation-vision glass-panel reveal-on-scroll">
+          <div class="vision-header">
+            <span class="vision-icon-badge"><i class="fas fa-compass" aria-hidden="true"></i></span>
+            <div>
+              <span class="vision-kicker">ARCHITECTURAL DIRECTION</span>
+              <h3>Innovation &amp; Future Vision</h3>
+            </div>
+          </div>
+          <p>
+            I am driven to pioneer intelligent autonomous agents, immersive 3D interactive applications, and low-latency voice computing interfaces that streamline daily workflows. Every system is built with modularity, real-time feedback loops, and resilient architecture.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TRACK RECORD (INTERACTIVE EDITORIAL TIMELINE) -->
+    <section id="experience" class="section" aria-labelledby="trackTitle">
+      <div class="container">
+        <div class="section-eyebrow">05 // CAREER TRAJECTORY</div>
+        <div class="section-header-flex">
+          <div>
+            <h2 class="section-title title-glow" id="trackTitle">Track Record</h2>
+            <p class="section-subtitle" style="margin-bottom: 0;">Academic foundation, systems engineering milestones, and competitive recognition.</p>
+          </div>
+          <div class="timeline-filters" role="tablist" aria-label="Timeline Filter">
+            <button type="button" class="filter-btn active" data-track-filter="all" role="tab" aria-selected="true">Full Timeline</button>
+            <button type="button" class="filter-btn" data-track-filter="education" role="tab" aria-selected="false">Education</button>
+            <button type="button" class="filter-btn" data-track-filter="experience" role="tab" aria-selected="false">Experience</button>
+            <button type="button" class="filter-btn" data-track-filter="achievement" role="tab" aria-selected="false">Achievements</button>
+          </div>
+        </div>
+
+        <div class="editorial-timeline reveal-on-scroll" id="trackTimeline">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INSIGHTS & ENGINEERING JOURNAL -->
+    <section id="blog" class="section section-tinted" aria-labelledby="insightsTitle">
+      <div class="container">
+        <div class="section-eyebrow">06 // KNOWLEDGE JOURNAL</div>
+        <h2 class="section-title title-glow" id="insightsTitle">Insights &amp; Architecture</h2>
+        <p class="section-subtitle">Engineering notes and architectural deep dives into AI assistant pipelines, game physics, and smart systems.</p>
+
+        <!-- Dynamic Insights Editorial Grid -->
+        <div class="blog-grid reveal-on-scroll" id="blogGrid">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ENGINEERING PHILOSOPHY (EDITORIAL TYPOGRAPHY) -->
+    <section id="philosophy" class="section" aria-labelledby="philosophyTitle">
+      <div class="container">
+        <div class="section-eyebrow">07 // CORE PRINCIPLES</div>
+        <h2 class="section-title title-glow" id="philosophyTitle">Engineering Philosophy</h2>
+        <div class="philosophy-editorial" id="philosophyContainer">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONNECT DIRECT & RESUME (INTEGRATED LUXURY NAVY/CYAN) -->
+    <section id="contact" class="section section-tinted" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="section-eyebrow">08 // INITIATE COLLABORATION</div>
+        <div class="glass-panel contact-premium">
+          <div class="contact-header-row">
+            <h2 class="section-title title-glow" id="contactTitle" style="margin-bottom: 10px;">Connect Direct</h2>
+            <p class="contact-intro">
+              Have an engineering collaboration, AI systems inquiry, or software opportunity? Reach out directly via email or prepare a message below.
+            </p>
+          </div>
+
+          <div class="contact-flex">
+            <!-- Contact Methods Info -->
+            <div class="contact-info">
+              <div class="contact-methods">
+                <div class="contact-item">
+                  <i class="fas fa-envelope" aria-hidden="true"></i>
+                  <div class="contact-item-body">
+                    <span class="contact-type">Email</span>
+                    <a href="mailto:punamalli.saisanathkumar2007@gmail.com" class="contact-val" id="contactEmailVal">punamalli.saisanathkumar2007@gmail.com</a>
+                  </div>
+                  <button type="button" class="copy-chip-btn" id="copyEmailBtn" aria-label="Copy email address to clipboard">
+                    <i class="fas fa-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div class="contact-item">
+                  <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                  <div class="contact-item-body">
+                    <span class="contact-type">Direct Phone</span>
+                    <a href="tel:+918074058788" class="contact-val" id="contactPhoneVal">+91 8074058788</a>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <i class="fab fa-linkedin" aria-hidden="true"></i>
+                  <div class="contact-item-body">
+                    <span class="contact-type">LinkedIn</span>
+                    <a href="https://www.linkedin.com/in/punamalli-sai-sanath-kumar-72270834b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="contact-val" id="contactLinkedinVal">punamalli-sai-sanath-kumar</a>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <div class="contact-item-body">
+                    <span class="contact-type">GitHub</span>
+                    <a href="https://github.com/SaiSanathKumar-P" target="_blank" rel="noopener noreferrer" class="contact-val" id="contactGithubVal">github.com/SaiSanathKumar-P</a>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                  <div class="contact-item-body">
+                    <span class="contact-type">Location</span>
+                    <span class="contact-val" id="contactLocationVal">Andhra Pradesh, India</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form (Post-Interaction Validation + Honest Delivery Handling) -->
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="userName" class="form-label">Full Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="userName" name="name" class="form-control" placeholder="Your full name" required minlength="2" autocomplete="name" data-error="userNameError">
+                <div id="userNameError" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your name (at least 2 characters).
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="userEmail" class="form-label">Email Address <span class="required" aria-hidden="true">*</span></label>
+                <span id="userEmailHint" class="field-hint">Format: you@example.com</span>
+                <input type="email" id="userEmail" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email" aria-describedby="userEmailHint" data-error="userEmailError">
+                <div id="userEmailError" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter a valid email address in the format you@example.com.
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="userMessage" class="form-label">Message <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="userMessage" name="message" class="form-control" rows="4" placeholder="Briefly describe your project, role, or engineering inquiry..." required minlength="10" data-error="userMessageError"></textarea>
+                <div id="userMessageError" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter a message of at least 10 characters.
+                </div>
+              </div>
+
+              <div class="form-notification" id="formNotification" aria-live="polite"></div>
+
+              <div class="form-actions-row">
+                <button type="submit" class="btn-magnetic primary" id="contactSubmitBtn">
+                  <span>Compose &amp; Send</span>
+                  <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn-magnetic ghost small" id="copyDraftBtn">
+                  <i class="fas fa-clipboard" aria-hidden="true"></i>
+                  <span>Copy Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Resume Banner Card -->
+          <div class="resume-card">
+            <div class="resume-info">
+              <div class="resume-icon-wrap"><i class="fas fa-file-pdf resume-icon" aria-hidden="true"></i></div>
+              <div>
+                <h4>Official Engineering Curriculum Vitae</h4>
+                <p>Complete record of academic background, technical skills, projects, and credentials.</p>
+              </div>
+            </div>
+            <a href="assets/documents/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-magnetic primary" id="resumeBtnBottom">
+              <i class="fas fa-download" aria-hidden="true"></i>
+              <span>Download Resume (PDF)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-content">
+      <div class="footer-top-row">
+        <div class="brand-logo">
+          <span class="brand-monogram">SSK</span>
+          <div class="brand-text-block">
+            <span class="brand-name">SAI SANATH KUMAR</span>
+            <span class="brand-sub">AI • SOFTWARE • SYSTEMS</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#experience">Track Record</a>
+          <a href="#blog">Insights</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sai Sanath Kumar. Engineered with precision web standards.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back-to-Top Floating Action -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Native Project Detail Modal -->
+  <dialog class="portfolio-dialog" id="projectModal" closedby="any" aria-labelledby="projectModalTitle">
+    <div class="dialog-surface">
+      <button type="button" class="dialog-close" id="projectModalClose" aria-label="Close Project Details" autofocus>
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="dialog-body" id="projectModalBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Native Certificate Viewer Modal -->
+  <dialog class="portfolio-dialog" id="certModal" closedby="any" aria-labelledby="certModalTitle">
+    <div class="dialog-surface">
+      <button type="button" class="dialog-close" id="certModalClose" aria-label="Close Certificate Modal" autofocus>
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="dialog-body" id="certModalBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Native Insight Brief Modal -->
+  <dialog class="portfolio-dialog" id="insightModal" closedby="any" aria-labelledby="insightModalTitle">
+    <div class="dialog-surface">
+      <button type="button" class="dialog-close" id="insightModalClose" aria-label="Close Architecture Brief" autofocus>
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="dialog-body" id="insightModalBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Scripts: Central Data Registry first, then App Engine (Cache-Busted) -->
+  <script src="js/data.js?v=3.6"></script>
+  <script src="js/app.js?v=3.6"></script>
+</body>
+</html>
