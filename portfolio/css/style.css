@@ -1903,6 +1903,30 @@ body.theme-light .project-category-badge {
   color: var(--accent);
 }
 
+.status-flag-wip {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #FCD34D;
+}
+
+body.theme-light .status-flag-wip {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #B45309;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
@@ -2522,9 +2546,26 @@ body.theme-light .contact-form {
   border-color: rgba(56, 189, 248, 0.28);
 }
 
+.contact-form .form-control:-webkit-autofill,
+.contact-form .form-control:-webkit-autofill:hover,
+.contact-form .form-control:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #071933 inset !important;
+  -webkit-text-fill-color: #F2F8FF !important;
+  caret-color: #F2F8FF;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 body.theme-light .contact-form .form-control {
   background: #FFFFFF;
   border-color: rgba(2, 132, 199, 0.28);
+}
+
+body.theme-light .contact-form .form-control:-webkit-autofill,
+body.theme-light .contact-form .form-control:-webkit-autofill:hover,
+body.theme-light .contact-form .form-control:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  -webkit-text-fill-color: #071E36 !important;
+  caret-color: #071E36;
 }
 
 .form-group {

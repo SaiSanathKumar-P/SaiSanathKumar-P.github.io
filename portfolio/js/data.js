@@ -118,19 +118,20 @@ const portfolioData = {
       featured: true
     },
     {
-      title: "Vss AI Assistant",
+      title: "HomeTwin",
       category: "AI",
-      icon: "fas fa-robot",
+      status: "Development in Progress",
+      icon: "fas fa-home",
       image: "",
-      description: "Advanced futuristic AI with voice+text, 3D interface concept, multi-language, and smart automation.",
-      problemSolved: "Intelligent task automation & cross-platform interaction",
-      technologies: ["DeepSeek", "NLP", "Python", "Qt3D"],
-      features: ["3D UI Concept", "Multi-language processing", "Real-time query fusion"],
-      role: "Lead AI Architect",
-      challenge: "Seamless voice/text fusion without UI stutter",
+      description: "Development in progress — intelligent digital twin system for smart home monitoring and automation.",
+      problemSolved: "Details will be updated upon completion.",
+      technologies: ["In Development"],
+      features: ["Architecture currently in active development"],
+      role: "Developer (In Progress)",
+      challenge: "Details will be updated upon completion.",
       github: "https://github.com/SaiSanathKumar-P",
       liveDemo: "",
-      featured: true
+      featured: false
     },
     {
       title: "Student Expenses Management System",
@@ -148,16 +149,32 @@ const portfolioData = {
       featured: true
     },
     {
-      title: "Free Fire Style Unity Game",
-      category: "Games",
-      icon: "fas fa-crosshairs",
+      title: "MindValut AI",
+      category: "AI",
+      status: "Development in Progress",
+      icon: "fas fa-brain",
       image: "",
-      description: "3D battle royale concept: movement physics, shooting mechanics, loot system, and survival multiplayer gameplay.",
-      problemSolved: "High-performance battle royale mechanics optimization in mobile engines",
-      technologies: ["Unity3D", "C#", "Photon"],
-      features: ["Shooting mechanics", "Dynamic loot spawning", "Multi-terrain environment"],
-      role: "Gameplay Engineer",
-      challenge: "Smooth multiplayer network synchronization",
+      description: "Development in progress — full description and system details will be added manually after completion.",
+      problemSolved: "To be updated upon completion.",
+      technologies: ["In Development"],
+      features: ["Currently in active development"],
+      role: "To be updated",
+      challenge: "To be updated upon completion.",
+      github: "https://github.com/SaiSanathKumar-P",
+      liveDemo: "",
+      featured: false
+    },
+    {
+      title: "Edusense AI",
+      category: "AI",
+      icon: "fas fa-graduation-cap",
+      image: "",
+      description: "Project overview and technical details will be updated manually.",
+      problemSolved: "To be updated manually.",
+      technologies: ["Pending Update"],
+      features: ["Details to be added manually"],
+      role: "To be updated",
+      challenge: "To be updated manually.",
       github: "https://github.com/SaiSanathKumar-P",
       liveDemo: "",
       featured: false
@@ -165,6 +182,7 @@ const portfolioData = {
     {
       title: "Unique Kabaddi Game",
       category: "Games",
+      status: "Development in Progress",
       icon: "fas fa-fist-raised",
       image: "",
       description: "Original gameplay concept, physics-based interactions, and strategic raid mechanics in 3D.",
@@ -173,21 +191,6 @@ const portfolioData = {
       features: ["Raid timer system", "Semi-realistic ragdoll physics", "Tactical AI defenders"],
       role: "Lead Designer",
       challenge: "Authentic sport rules representation in 3D game loop",
-      github: "https://github.com/SaiSanathKumar-P",
-      liveDemo: "",
-      featured: false
-    },
-    {
-      title: "Bookmrk Platform",
-      category: "Web",
-      icon: "fas fa-bookmark",
-      image: "",
-      description: "Intelligent reference management and semantic web clipping application with instant search.",
-      problemSolved: "Information overload & disorganized research workflows",
-      technologies: ["Next.js", "TypeScript", "React.js", "MongoDB"],
-      features: ["Semantic search", "Auto-tagging", "Multi-device synchronization"],
-      role: "Full Stack Developer",
-      challenge: "Sub-50ms full-text search indexing",
       github: "https://github.com/SaiSanathKumar-P",
       liveDemo: "",
       featured: false
@@ -397,8 +400,8 @@ const portfolioData = {
     location: "Andhra Pradesh, India"
   },
 
-  // Optional Form Endpoint (e.g., Formspree URL). Leave empty to use direct mailto draft handoff.
-  contactFormEndpoint: "",
+  // Direct AJAX Email Delivery Endpoint (FormSubmit — no API keys exposed)
+  contactFormEndpoint: "https://formsubmit.co/ajax/punamalli.saisanathkumar2007@gmail.com",
 
   // Resume Document Path
   resumeUrl: "assets/documents/resume.pdf"

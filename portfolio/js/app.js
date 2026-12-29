@@ -825,13 +825,31 @@ class ContentRenderer {
           <text x="140" y="156" text-anchor="middle" fill="#7CA5D0" font-family="JetBrains Mono, monospace" font-size="9">VOICE WAKE-WORD // DEEPSEEK PIPELINE</text>
         </svg>`;
     }
-    if (title.includes('vss')) {
+    if (title.includes('hometwin')) {
       return `
         <svg class="blueprint-svg" viewBox="0 0 280 170" fill="none" aria-hidden="true">
-          <polygon points="140,26 196,58 196,112 140,144 84,112 84,58" stroke="#08D7FF" stroke-opacity="0.55" stroke-width="1.6"/>
-          <polygon points="140,46 178,68 178,102 140,124 102,102 102,68" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4 3"/>
-          <circle cx="140" cy="85" r="14" fill="#08D7FF" fill-opacity="0.2" stroke="#22D3EE" stroke-width="2"/>
-          <text x="140" y="160" text-anchor="middle" fill="#7CA5D0" font-family="JetBrains Mono, monospace" font-size="9">MULTI-MODAL 3D ASSISTANT CORE</text>
+          <path d="M72 86 L140 36 L208 86 V136 H72 Z" stroke="#08D7FF" stroke-opacity="0.6" stroke-width="1.6" stroke-linejoin="round"/>
+          <rect x="118" y="88" width="44" height="48" rx="4" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <circle cx="140" cy="66" r="10" fill="#08D7FF" fill-opacity="0.18" stroke="#22D3EE" stroke-width="1.8"/>
+          <text x="140" y="158" text-anchor="middle" fill="#7CA5D0" font-family="JetBrains Mono, monospace" font-size="9">DIGITAL TWIN // SMART HOME CORE</text>
+        </svg>`;
+    }
+    if (title.includes('mindvalut') || title.includes('mindvault')) {
+      return `
+        <svg class="blueprint-svg" viewBox="0 0 280 170" fill="none" aria-hidden="true">
+          <polygon points="140,28 194,58 194,112 140,142 86,112 86,58" stroke="#08D7FF" stroke-opacity="0.5" stroke-width="1.5"/>
+          <circle cx="140" cy="85" r="24" stroke="#22D3EE" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <circle cx="140" cy="85" r="9" fill="#08D7FF" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.8"/>
+          <text x="140" y="158" text-anchor="middle" fill="#7CA5D0" font-family="JetBrains Mono, monospace" font-size="9">MINDVALUT AI // INTELLIGENT VAULT</text>
+        </svg>`;
+    }
+    if (title.includes('edusense')) {
+      return `
+        <svg class="blueprint-svg" viewBox="0 0 280 170" fill="none" aria-hidden="true">
+          <polygon points="140,38 210,70 140,102 70,70" stroke="#22D3EE" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M96 82 V114 C96 124 184 124 184 114 V82" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5"/>
+          <circle cx="140" cy="70" r="6" fill="#08D7FF"/>
+          <text x="140" y="154" text-anchor="middle" fill="#7CA5D0" font-family="JetBrains Mono, monospace" font-size="9">EDUSENSE AI // LEARNING INTELLIGENCE</text>
         </svg>`;
     }
     if (title.includes('expense') || title.includes('student')) {
@@ -937,12 +955,16 @@ class ContentRenderer {
 
     const wrapperClass = isSpotlight ? 'project-spotlight' : 'project-card-premium';
 
+    const statusBadge = proj.status
+      ? `<span class="status-flag-wip"><i class="fas fa-hammer" aria-hidden="true"></i> ${this.escapeHTML(proj.status)}</span>`
+      : (proj.featured ? '<span class="featured-flag">FEATURED BUILD</span>' : '');
+
     return `
       <article class="${wrapperClass}">
         <div class="project-visual-blueprint">
           ${visual}
           <span class="project-category-badge">// ${this.escapeHTML(proj.category)}</span>
-          ${proj.featured ? '<span class="featured-flag">FEATURED BUILD</span>' : ''}
+          ${statusBadge}
         </div>
         <div class="project-content">
           <h3 class="project-title">${this.escapeHTML(proj.title)}</h3>
@@ -1196,7 +1218,7 @@ class ContentRenderer {
       : '';
 
     body.innerHTML = `
-      <div class="dialog-kicker">// ${this.escapeHTML(proj.category)} ARCHITECTURE</div>
+      <div class="dialog-kicker">// ${this.escapeHTML(proj.category)} ARCHITECTURE${proj.status ? ` &bull; ${this.escapeHTML(proj.status.toUpperCase())}` : ''}</div>
       <h2 id="projectModalTitle" class="dialog-title">${this.escapeHTML(proj.title)}</h2>
       <p class="dialog-subtitle">${this.escapeHTML(proj.description)}</p>
       <div class="project-tech-badges">${techPills}</div>
@@ -1593,23 +1615,18 @@ class ContactFormManager {
 
       const fields = [...this.form.querySelectorAll('input, textarea')];
       let firstInvalid = null;
-      fields.forEach(field => {
-        if (!field.checkValidity()) {
-          field.classList.add('user-invalid-fallback');
-          field.setAttribute('aria-invalid', 'true');
-          this.linkError(field, true);
-          if (!firstInvalid) firstInvalid = field;
-        }
-      });
-
       const emailField = this.form.querySelector('#userEmail');
       const strictEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (emailField && !strictEmail.test(emailField.value.trim())) {
-        emailField.classList.add('user-invalid-fallback');
-        emailField.setAttribute('aria-invalid', 'true');
-        this.linkError(emailField, true);
-        if (!firstInvalid) firstInvalid = emailField;
-      }
+
+      fields.forEach(field => {
+        const isEmailField = field === emailField;
+        const valid = field.checkValidity() && (!isEmailField || strictEmail.test(field.value.trim()));
+        field.classList.toggle('user-invalid-fallback', !valid);
+        field.classList.toggle('user-valid-fallback', valid);
+        field.setAttribute('aria-invalid', valid ? 'false' : 'true');
+        this.linkError(field, !valid);
+        if (!valid && !firstInvalid) firstInvalid = field;
+      });
 
       if (firstInvalid) {
         firstInvalid.focus();
@@ -1637,18 +1654,46 @@ class ContactFormManager {
     const label = this.submitBtn?.querySelector('span');
     if (this.submitBtn) this.submitBtn.disabled = true;
     if (label) label.textContent = 'Sending...';
+    this.showFeedback('Sending your message...', 'info');
 
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          _replyto: payload.email,
+          _subject: `Portfolio Inquiry from ${payload.name}`,
+          _template: 'table',
+          message: payload.message
+        })
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      this.showFeedback('Message sent successfully. Thank you for reaching out.', 'success');
-      this.form.reset();
+
+      const data = await res.json().catch(() => ({}));
+      const msgLower = String(data.message || '').toLowerCase();
+
+      if (res.ok && (data.success === true || data.success === 'true')) {
+        this.showFeedback(`Message sent to ${portfolioData.contact.email}. Thank you for reaching out!`, 'success');
+        this.form.reset();
+        this.form.querySelectorAll('input, textarea').forEach(el => {
+          el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+          el.setAttribute('aria-invalid', 'false');
+          this.linkError(el, false);
+        });
+      } else if (msgLower.includes('activate') || msgLower.includes('confirm')) {
+        this.showFeedback(
+          `One-time verification needed: check ${portfolioData.contact.email} inbox/spam and click "Activate Form" from FormSubmit, then resend.`,
+          'info'
+        );
+      } else {
+        throw new Error(data.message || `HTTP ${res.status}`);
+      }
     } catch (_) {
-      this.showFeedback(`Direct submission failed. Please email ${portfolioData.contact.email} directly.`, 'error');
+      this.showFeedback(
+        `Direct send could not complete (offline or blocked). You can copy your message or email ${portfolioData.contact.email} directly.`,
+        'error'
+      );
     } finally {
       if (this.submitBtn) this.submitBtn.disabled = false;
       if (label) label.textContent = 'Compose & Send';
@@ -1665,16 +1710,16 @@ class ContactFormManager {
   }
 
   initFieldAccessibility() {
-    const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
     const dirtyState = new WeakMap();
+    const strictEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     const syncField = (el) => {
       if (!el.matches?.('input, textarea')) return;
-      const isInvalid = supportsUserInvalid ? el.matches(':user-invalid') : !el.validity.valid;
-      if (!supportsUserInvalid) {
-        el.classList.toggle('user-invalid-fallback', isInvalid);
-        el.classList.toggle('user-valid-fallback', !isInvalid);
-      }
+      const isEmail = el.type === 'email';
+      const isValid = el.checkValidity() && (!isEmail || strictEmail.test(el.value.trim()));
+      const isInvalid = !isValid;
+      el.classList.toggle('user-invalid-fallback', isInvalid);
+      el.classList.toggle('user-valid-fallback', isValid && el.value.trim().length > 0);
       el.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
       this.linkError(el, isInvalid);
     };
@@ -1685,15 +1730,22 @@ class ContactFormManager {
       el.addEventListener('blur', () => {
         const st = dirtyState.get(el) || { interacted: false };
         dirtyState.set(el, { interacted: st.interacted, blurred: true });
-        if (supportsUserInvalid || st.interacted) syncField(el);
+        if (st.interacted) syncField(el);
       });
 
       el.addEventListener('input', () => {
         const st = dirtyState.get(el) || { interacted: false, blurred: false };
         st.interacted = true;
         dirtyState.set(el, st);
-        if (st.blurred || el.getAttribute('aria-invalid') === 'true') {
+        if (st.blurred || el.getAttribute('aria-invalid') === 'true' || el.classList.contains('user-invalid-fallback')) {
           syncField(el);
+        }
+        if (this.notification?.classList.contains('error')) {
+          const allValid = [...this.form.querySelectorAll('input, textarea')].every(f => {
+            const isEmailField = f.type === 'email';
+            return f.checkValidity() && (!isEmailField || strictEmail.test(f.value.trim()));
+          });
+          if (allValid) this.showFeedback('', '');
         }
       });
     });
